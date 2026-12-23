@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Evidence panel</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 24px/1.3 Lato, sans-serif; color: #fff; background: #0B2C3B; overflow: hidden; }
+  h1, h2 { margin: 0; padding: 16px 26px 12px; font-size: 30px; line-height: 1.2; }
+  h2 { font-size: 26px; padding-bottom: 6px; }
+  h1 small, h2 small { display: block; font-size: 22px; font-weight: 400; color: #8CC9C8; }
+  #log { flex: 1; overflow-y: auto; padding: 0 26px; }
+  nav { display: flex; gap: 10px; padding: 0 26px 14px; }
+  nav button { flex: 1; font: 700 20px Lato, sans-serif; color: #0B2C3B; background: #8CC9C8; border: 0; border-radius: 8px; padding: 10px 6px; cursor: pointer; }
+  .empty { color: #8CC9C8; padding: 6px 0; }
+  .visit { margin: 12px 0 8px; padding-top: 10px; border-top: 2px solid #4D9A9B; font-size: 22px; color: #8CC9C8; overflow-wrap: anywhere; }
+  .visit b { color: #fff; }
+  .row { background: #13475E; border-radius: 10px; padding: 10px 16px 12px; margin: 0 0 10px; }
+  .row.own { background: none; border: 2px solid #4D9A9B; }
+  .host { font-size: 27px; font-weight: 900; }
+  .host small { font-size: 22px; font-weight: 400; color: #8CC9C8; }
+  dl { display: grid; grid-template-columns: 185px 1fr; gap: 2px 12px; margin: 4px 0 0; }
+  dt { color: #8CC9C8; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  mark { color: #0B2C3B; background: #8CC9C8; border-radius: 5px; padding: 0 8px; font-weight: 700; }
+  .none { opacity: .75; }
+  .features { grid-template-columns: 185px 1fr; font-size: 23px; line-height: 1.2; }
+  .row img { display: block; margin: 8px 0 6px; border-radius: 6px; }
+  .value { font-size: 27px; margin-top: 8px; }
+  #jar { background: #13475E; padding: 0 26px 18px; min-height: 150px; }
+  #jar h2 { padding-left: 0; }
+</style>
+<h1>Evidence panel <small>What the tracker received</small></h1>
+<nav>
+  <button data-ask="start page">Practice sites</button>
+  <button data-ask="clear cookies">Clear cookies</button>
+  <button id="blocking"></button>
+  <button data-ask="start over">Start over</button>
+</nav>
+<div id="log"></div>
+<div id="jar"></div>
+<script>
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const list = (cls, rows) => el("dl", cls, ...rows.flatMap(([k, v]) => [el("dt", "", k), el("dd", "", ...[].concat(v))]));
+const none = (text) => el("span", "none", text);
+let last = "";
+
+// The buttons ask the lab's desk (browser/desk.py), which holds the browser on the left.
+const blocking = location.hash === "#blocking";
+const toggle = document.getElementById("blocking");
+toggle.textContent = blocking ? "Turn blocking off" : "Turn blocking on";
+toggle.dataset.ask = blocking ? "blocking off" : "blocking on";
+for (const b of document.querySelectorAll("nav button")) b.onclick = () => window.ask(b.dataset.ask);
+
+function requestRow(r, before) {
+  const own = r.host !== "tracker.example";
+  const row = el("div", own ? "row own" : "row",
+    el("div", "host", r.host, " ", el("small", "", own ? "the same tracker, by CNAME" : `${r.method} ${r.path}`)));
+  const s = r.sent, facts = [["From page", r.referer.replace(/^https:\/\/|\/$/g, "") || none("not given")]];
+  if (s.event) facts.push(["Event", s.event]);
+  if (s.button) facts.push(["Button text", el("mark", "", s.button)]);
+  if (s.page) facts.push(["Page title", s.button ? el("mark", "", s.page) : s.page]);
+  const known = r.cookie && before.some((b) => b.setCookie && r.cookie.includes(b.setCookie));
+  facts.push(["Cookie received", r.cookie ? [r.cookie, ...(known ? [" ", el("mark", "", "same ID")] : [])] : none("none")]);
+  if (r.setCookie) facts.push(["Cookie set", el("mark", "", r.setCookie)]);
+  row.append(list("", facts));
+  if (s.features) {
+    const img = el("img"); img.src = s.image; img.width = 300;
+    const same = before.some((b) => b.sent && b.sent.value === s.value);
+    row.append(list("features", Object.entries(s.features)), img,
+      el("div", "value", "Value ", el("b", "", s.value), ...(same ? [" ", el("mark", "", "same value")] : [])));
+  }
+  return row;
+}
+
+function draw({ log, jar }) {
+  const out = [];
+  log.forEach((e, i) => {
+    if (e.kind === "cleared") return out.push(el("div", "visit", el("b", "", "Cookies cleared"), " in the browser"));
+    if (e.kind === "request") return out.push(requestRow(e, log.slice(0, i)));
+    out.push(el("div", "visit", "Page opened ", el("b", "", e.url.replace("https://", "").replace(/\/$/, ""))));
+    const next = log[i + 1];
+    if ((!next || next.kind !== "request") && e.quiet) out.push(el("div", "empty", "Nothing reached the tracker"));
+  });
+  const box = document.getElementById("log");
+  box.replaceChildren(...(out.length ? out : [el("div", "empty", "No requests yet")]));
+  box.scrollTop = box.scrollHeight;
+  document.getElementById("jar").replaceChildren(el("h2", "", "Cookies in the browser now"),
+    jar.length ? list("", jar.map((c) => [c.domain.replace(/^\./, ""), el("b", "", `${c.name}=${c.value}`)])) : none("none"));
+}
+
+setInterval(async () => {
+  const text = await (await fetch("/log")).text(), data = JSON.parse(text);
+  // a page that has been open for a second with no request after it: say so
+  for (const e of data.log) if (e.kind === "page") e.quiet = Date.now() / 1000 - e.t > 1.2;
+  const now = JSON.stringify(data);
+  if (now !== last) { last = now; draw(data); }
+}, 200);
+</script>

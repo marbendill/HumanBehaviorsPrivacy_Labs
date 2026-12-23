@@ -1,0 +1,10 @@
+{
+ "manifest_version": 3,
+ "name": "Lab list blocker",
+ "version": "1.0",
+ "description": "Blocks every request to a host on its list (rules.json). Written for this lab: one list, one entry, no code.",
+ "permissions": ["declarativeNetRequest"],
+ "declarative_net_request": {
+  "rule_resources": [{ "id": "list", "enabled": true, "path": "rules.json" }]
+ }
+}

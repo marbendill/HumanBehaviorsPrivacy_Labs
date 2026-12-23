@@ -1,0 +1,103 @@
+# The tracker lab: two practice sites, one tracker and a real browser that only talk to each other.
+# All names end in .example and all data is made up.
+#
+#   dns      10.20.2.53  the lab's names and certificates; metrics.news.example is a CNAME to tracker.example
+#   news     10.20.2.10  practice site A, https://news.example (and http://start, the lab's start page)
+#   shop     10.20.2.20  practice site B, https://shop.example
+#   tracker  10.20.2.30  https://tracker.example, also reached as https://metrics.news.example; http://panel is its log
+#   browser  10.20.2.50  Chromium and the evidence panel, side by side on a virtual screen
+#   view     10.20.2.60  shows that screen at http://localhost:6080, on this computer only
+#
+# Isolation: the `lab` network is internal, so nothing on it has a route to your network or the internet. Only `view`
+# is also on a second network, because Docker cannot publish a port from an internal one. It passes the screen on
+# and nothing else.
+name: tracker-lab
+
+x-base: &base
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+# Docker's own resolver would answer first (and knows nothing of CNAMEs), so every container asks the lab's DNS.
+x-server: &server
+  <<: *base
+  build: { context: server }
+  volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs"]
+
+x-https: &https
+  healthcheck:
+    test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 443), 2)"]
+    interval: 30s
+    start_period: 60s
+    start_interval: 1s
+  depends_on: { dns: { condition: service_healthy } }
+
+services:
+  dns:
+    <<: *server
+    hostname: dns
+    command: sh /app/dns.sh
+    networks: { lab: { ipv4_address: 10.20.2.53 } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.gethostbyname('start')"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  news:
+    <<: [*server, *https]
+    hostname: news
+    command: python3 /app/site.py news
+    networks: { lab: { ipv4_address: 10.20.2.10 } }
+
+  shop:
+    <<: [*server, *https]
+    hostname: shop
+    command: python3 /app/site.py shop
+    networks: { lab: { ipv4_address: 10.20.2.20 } }
+
+  tracker:
+    <<: [*server, *https]
+    hostname: tracker
+    command: python3 /app/tracker.py
+    networks: { lab: { ipv4_address: 10.20.2.30 } }
+
+  browser:
+    <<: *base
+    build: { context: browser }
+    hostname: browser
+    command: sh /app/screen.sh
+    shm_size: 1gb
+    environment: { DISPLAY: ":99", SCREEN: 1920x1080 }
+    volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs:ro"]
+    networks: { lab: { ipv4_address: 10.20.2.50 } }
+    depends_on: { news: { condition: service_healthy }, shop: { condition: service_healthy }, tracker: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/ready"]
+      interval: 30s
+      start_period: 120s
+      start_interval: 1s
+
+  view:
+    <<: *base
+    build: { context: browser }
+    hostname: view
+    command: websockify --web /usr/share/novnc 6080 10.20.2.50:5900
+    ports: ["127.0.0.1:6080:6080"]
+    networks: { lab: { ipv4_address: 10.20.2.60 }, screen: {} }
+    depends_on: { browser: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 6080), 2)"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+networks:
+  lab:
+    internal: true
+    ipam: { config: [{ subnet: 10.20.2.0/24 }] }
+  screen:
+    driver_opts: { com.docker.network.bridge.enable_ip_masquerade: "false" }
+
+volumes:
+  certs: {}
