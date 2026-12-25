@@ -1,0 +1,5 @@
+include "/usr/share/nano/python.nanorc"
+set linenumbers
+set numbercolor cyan
+set tabsize 4
+set tabstospaces

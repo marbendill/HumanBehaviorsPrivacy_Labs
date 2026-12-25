@@ -1,0 +1,23 @@
+# The differential privacy lab: made-up riders, short Python programs, and no network at all.
+#
+# No published ports, no privileges, a read-only system. The home folder is the container's memory: setup/start.sh fills
+# it at every start, and stopping the lab empties it. Only the `work` folder is a real folder on your computer.
+name: differential-privacy-lab
+
+services:
+  dp:
+    build: { context: ., dockerfile: setup/Dockerfile }
+    hostname: dp
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment: { PYTHONDONTWRITEBYTECODE: "1", PYTHONUNBUFFERED: "1", LANG: "C.UTF-8", MPLCONFIGDIR: "/tmp/matplotlib" }
+    tmpfs: ["/home/lab:uid=1000,mode=755", "/tmp"]
+    volumes: ["./work:/home/lab/work:z"]
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/ready"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
