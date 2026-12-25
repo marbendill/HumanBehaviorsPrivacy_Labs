@@ -1,0 +1,106 @@
+# The tracker measurement lab: two practice sites, five practice companies and one real browser that only talk to
+# each other. All names end in .example and all data is made up.
+#
+#   dns        10.20.22.53  the lab's names and certificates; stats.trails.example is a CNAME to tallowick.example
+#   recipes    10.20.22.10  site A, https://recipes.example and https://static.recipes.example (and http://start)
+#   trails     10.20.22.20  site B, https://trails.example
+#   filenook   10.20.22.31  shared files (a style sheet and an icon); no cookies
+#   tallowick  10.20.22.32  analytics, https://tallowick.example, also reached as https://stats.trails.example
+#   larkspan   10.20.22.33  an ad company with two domains, https://larkspan.example and https://idmatch.example
+#   bidwick    10.20.22.34  an ad buyer that shows up only on every second visit, https://bidwick.example
+#   printmoss  10.20.22.35  a fingerprinting script, https://printmoss.example
+#   browser    10.20.22.50  Chrome with its own developer tools, on a virtual screen
+#   view       10.20.22.60  shows that screen at http://localhost:6082, on this computer only
+#
+# Isolation: the `lab` network is internal, so nothing on it has a route to your network or the internet. Only `view`
+# is also on a second network, because Docker cannot publish a port from an internal one. It passes the screen on
+# and nothing else.
+name: tracker-measurement-lab
+
+x-base: &base
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+# Docker's own resolver would answer first (and knows nothing of CNAMEs), so every container asks the lab's DNS.
+x-image: &image
+  <<: *base
+  build: { context: server }
+  volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs"]
+
+x-server: &server
+  <<: *image
+  command: python3 /app/server.py
+  healthcheck:
+    test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 443), 2)"]
+    interval: 30s
+    start_period: 60s
+    start_interval: 1s
+  depends_on: { dns: { condition: service_healthy } }
+
+services:
+  dns:
+    <<: *image
+    hostname: dns
+    command: sh /app/dns.sh
+    networks: { lab: { ipv4_address: 10.20.22.53 } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.gethostbyname('start')"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  recipes: { <<: *server, hostname: recipes, networks: { lab: { ipv4_address: 10.20.22.10 } } }
+  trails: { <<: *server, hostname: trails, networks: { lab: { ipv4_address: 10.20.22.20 } } }
+  filenook: { <<: *server, hostname: filenook, networks: { lab: { ipv4_address: 10.20.22.31 } } }
+  tallowick: { <<: *server, hostname: tallowick, networks: { lab: { ipv4_address: 10.20.22.32 } } }
+  larkspan: { <<: *server, hostname: larkspan, networks: { lab: { ipv4_address: 10.20.22.33 } } }
+  bidwick: { <<: *server, hostname: bidwick, networks: { lab: { ipv4_address: 10.20.22.34 } } }
+  printmoss: { <<: *server, hostname: printmoss, networks: { lab: { ipv4_address: 10.20.22.35 } } }
+
+  browser:
+    <<: *base
+    build: { context: browser }
+    hostname: browser
+    command: sh /app/screen.sh
+    shm_size: 1gb
+    environment: { DISPLAY: ":99", SCREEN: 1920x1080 }
+    volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs:ro"]
+    networks: { lab: { ipv4_address: 10.20.22.50 } }
+    depends_on:
+      recipes: { condition: service_healthy }
+      trails: { condition: service_healthy }
+      filenook: { condition: service_healthy }
+      tallowick: { condition: service_healthy }
+      larkspan: { condition: service_healthy }
+      bidwick: { condition: service_healthy }
+      printmoss: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/ready"]
+      interval: 30s
+      start_period: 120s
+      start_interval: 1s
+
+  view:
+    <<: *base
+    build: { context: browser }
+    hostname: view
+    command: websockify --web /usr/share/novnc 6080 10.20.22.50:5900
+    ports: ["127.0.0.1:6082:6080"]
+    networks: { lab: { ipv4_address: 10.20.22.60 }, screen: {} }
+    depends_on: { browser: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 6080), 2)"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+networks:
+  lab:
+    internal: true
+    ipam: { config: [{ subnet: 10.20.22.0/24 }] }
+  screen:
+    driver_opts: { com.docker.network.bridge.enable_ip_masquerade: "false" }
+
+volumes:
+  certs: {}

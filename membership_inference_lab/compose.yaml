@@ -1,0 +1,23 @@
+# The membership inference lab: a made-up clinic, a small neural network, and no network connection at all.
+#
+# No published ports, no privileges, a read-only system. The folder /lab is the container's memory: setup/start.sh fills
+# it at every start, and stopping the lab empties it. Only the `work` folder is a real folder on your computer.
+name: membership-inference-lab
+
+services:
+  ml:
+    build: { context: ., dockerfile: setup/Dockerfile }
+    hostname: ml
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment: { PYTHONDONTWRITEBYTECODE: "1", LANG: "C.UTF-8", PYTHON_HISTORY: "/dev/null", MPLCONFIGDIR: "/tmp" }
+    tmpfs: ["/lab:uid=1000,mode=755", "/tmp"]
+    volumes: ["./work:/lab/work:z"]
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/ready"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s

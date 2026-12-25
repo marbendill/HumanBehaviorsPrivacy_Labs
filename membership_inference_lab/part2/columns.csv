@@ -1,0 +1,41 @@
+column,lowest,highest,meaning
+age,18,80,Age in years
+own_business,0,1,1 if the person runs a business of their own
+q01,0,4,I open my mail on the day it comes
+q02,0,4,I know how much money is in my account today
+q03,0,4,I write down what I spend
+q04,0,4,I pay at least one bill late in a month
+q05,0,4,I borrow from family or friends
+q06,0,4,I use one card to pay another card
+q07,0,4,I put money aside before I spend any
+q08,0,4,I know when each bill is due
+q09,0,4,I skip meals to save money
+q10,0,4,I buy things I later wish I had not bought
+q11,0,4,I check the price per pound or per liter
+q12,0,4,I lose sleep over money
+q13,0,4,I talk about money with the people I live with
+q14,0,4,I feel sure I can deal with a surprise bill
+q15,0,4,I shop when I feel down
+q16,0,4,I pay for things in installments
+q17,0,4,I answer calls from numbers I do not know
+q18,0,4,I keep receipts
+q19,0,4,I plan my meals for the week
+q20,0,4,I lend money to other people
+q21,0,4,I pay with cash
+q22,0,4,I take on extra hours when money is short
+q23,0,4,I cancel subscriptions I do not use
+q24,0,4,I know the interest rate on what I owe
+q25,0,4,I put off talking to people I owe
+q26,0,4,I ask for help when I need it
+q27,0,4,I compare prices before I sign a contract
+q28,0,4,I buy lottery tickets
+q29,0,4,I repair things before I buy new ones
+q30,0,4,I run out of money before the end of the month
+q31,0,4,I set goals and write them down
+q32,0,4,I check my credit report
+q33,0,4,I pay more than the smallest amount on my card
+q34,0,4,I hide what I spend from people close to me
+q35,0,4,I use a list when I go shopping
+q36,0,4,I miss appointments
+q37,0,4,I understand the letters I get about money
+q38,0,4,I think next year will be better than this one
