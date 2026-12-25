@@ -1,0 +1,18 @@
+# Wireshark's own settings, as its Preferences window writes them, to make the lab's window easier to read: a packet list and
+# a detail pane (no byte pane). Promiscuous mode is off: this computer's own traffic only.
+gui.qt.font_name: DejaVu Sans Mono,10,-1,5,50,0,0,0,0,0
+gui.column.format: 
+	"No.", "%m",
+	"Time", "%t",
+	"Source", "%s",
+	"Destination", "%d",
+	"Protocol", "%p",
+	"Length", "%L",
+	"Info", "%i"
+gui.layout_type: 1
+gui.layout_content_1: PACKET_LIST
+gui.layout_content_2: PACKET_DETAILS
+gui.layout_content_3: NONE
+gui.ask_unsaved: FALSE
+gui.packet_list_show_minimap: FALSE
+capture.prom_mode: FALSE

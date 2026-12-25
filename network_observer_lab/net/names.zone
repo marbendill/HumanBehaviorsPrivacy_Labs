@@ -1,0 +1,13 @@
+; Every answer is good for one hour, also the answer "there is no such record" (the last number of the SOA line). A browser
+; that has the page open keeps the name that long, so step 7 of the guide works for somebody who takes their time.
+$TTL 3600
+.                 IN SOA dns.example. lab.example. 1 3600 600 86400 3600
+.                 IN NS  dns.example.
+dns.example.      IN A   10.20.15.20
+library.example.  IN A   10.20.15.30
+updates.example.  IN A   10.20.15.40
+; When a new encrypted DNS provider is entered in the browser's settings, the browser first tests it by asking for these two
+; names. A real provider knows them, so this one has to answer as well. They point at the name server itself, and nothing in the
+; lab opens them.
+google.com.       IN A   10.20.15.20
+www.gstatic.com.  IN A   10.20.15.20

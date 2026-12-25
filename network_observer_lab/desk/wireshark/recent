@@ -1,0 +1,7 @@
+gui.toolbar_main_show: true
+gui.filter_toolbar_show: true
+gui.byte_view_show: false
+gui.time_format: RELATIVE
+gui.time_precision: MSEC
+gui.follow_show: ASCII
+column.width: %m, 52, %t, 60, %s, 100, %d, 100, %p, 72, %L, 58, %i, 540
