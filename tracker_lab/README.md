@@ -44,11 +44,12 @@ The first five are on a closed network with no way to your home network or the i
 
 ## What you need
 
-- A computer with Windows 10 or 11 (64-bit), a Mac with a macOS version Docker Desktop still supports, or 64-bit
-  Linux. A virtual machine running one of these also works, if Docker runs in it.
+- A computer with 64-bit Windows 10 (22H2) or Windows 11 (23H2 or newer), a Mac with one of the three newest macOS
+  versions, or 64-bit Linux. If you can't or don't want to put Docker on your computer, make a free Linux virtual
+  machine with [VM_SETUP.md](../VM_SETUP.md) first and do the lab in there.
 - 8 GB of memory or more, and 15 GB of free disk space.
 - Internet for steps 1 to 4 (more than 1 GB of downloads). After that the lab runs offline.
-- An account that is allowed to install software on the computer.
+- On Windows: an administrator's password once, if WSL 2 (the part of Windows that Docker runs on) was never turned on.
 
 Everything here is free for personal and classroom use.
 
@@ -61,17 +62,17 @@ Already have Docker? Go to [step 2](#step-2-open-a-terminal-and-check-docker).
 1. Find out which processor you have: click **Start**, type `About your PC`, press **Enter** and read the line
    **System type**. It says **x64-based processor** (most computers) or **ARM-based processor**.
 2. Open <https://docs.docker.com/desktop/setup/install/windows-install/> and click the download button for that
-   processor: **x86_64** for x64, **Arm** for ARM.
-3. Open your **Downloads** folder and double-click **Docker Desktop Installer**. When Windows asks if the app may
-   make changes, click **Yes**.
-4. If you are asked about **WSL 2**, leave it selected. Click **Ok** and wait for the install to finish.
-5. Click the button it ends with (**Close and restart**, **Close and log out** or **Close**). If the computer
-   restarts, sign in again.
-6. Click **Start**, type `Docker Desktop` and press **Enter**. Read the agreement and accept it if you agree.
+   processor: **Docker Desktop for Windows - x86_64** for x64, or **Docker Desktop for Windows - Arm (Early Access)** for ARM.
+3. Open your **Downloads** folder and double-click **Docker Desktop Installer**.
+4. It asks how to install. Leave **per-user** selected. This way the installer doesn't need an administrator.
+5. If it asks about **WSL 2**, leave it selected. Go on until the install is finished, and click **Close**. If it asks
+   you to restart the computer, do that and sign in again.
+6. Click **Start**, type `Docker Desktop` and press **Enter**. Read the agreement and click **Accept** if you agree.
    You can skip signing in and skip any survey.
-7. If it says WSL needs an update: click **Start**, type `PowerShell`, right-click **Windows PowerShell**, choose
-   **Run as administrator**, click **Yes**, type `wsl --update`, press **Enter**, wait until it is done, restart the
-   computer, and do number 6 again.
+7. If it says WSL is missing or needs an update: click **Start**, type `PowerShell`, right-click **Windows
+   PowerShell**, choose **Run as administrator** and click **Yes**. Type `wsl --install --no-distribution` if it's
+   missing, or `wsl --update` if it's old, and press **Enter**. Wait until it is done, restart the computer, and do
+   number 6 again.
 
 **It worked if** the bottom left corner of the Docker Desktop window says **Engine running**.
 
@@ -83,8 +84,7 @@ Already have Docker? Go to [step 2](#step-2-open-a-terminal-and-check-docker).
 3. Open your **Downloads** folder, double-click **Docker.dmg**, and drag the **Docker** icon onto the
    **Applications** folder in the window that opens.
 4. Open **Applications** and double-click **Docker**. If your Mac asks whether to open it, click **Open**.
-5. Read the agreement and accept it if you agree. Choose the recommended settings and type your Mac password if it
-   asks. You can skip signing in and skip any survey.
+5. Read the agreement and click **Accept** if you agree. You can skip signing in and skip any survey.
 
 **It worked if** the bottom left corner of the Docker Desktop window says **Engine running**.
 
@@ -180,7 +180,7 @@ cd ~/HumanBehaviorsPrivacy_Labs-main/tracker_lab
 ls
 ```
 
-**It worked if** the list has `browser`, `compose.yaml`, `README.md`, `resolv.conf` and `server`.
+**It worked if** the list has `browser`, `compose.yaml`, `images`, `README.md`, `resolv.conf` and `server`.
 
 > Every `docker compose` command below has to run in this folder. If you open a new terminal, run the
 > `cd ~/HumanBehaviorsPrivacy_Labs-main/tracker_lab` line again first.
@@ -196,6 +196,8 @@ prints a lot of text. Leave the window open and wait for the prompt to come back
 
 **It worked if** the last lines say **Healthy** for all six containers (`tracker-lab-dns-1`, `news-1`, `shop-1`,
 `tracker-1`, `browser-1`, `view-1`) and there is no line with `Error`.
+
+![The end of the start command in a terminal: the images are Built, the networks are Created, and all six tracker-lab containers say Healthy](images/01-lab-started.png)
 
 ## Step 5. Check the lab
 
@@ -223,6 +225,8 @@ PASS  the lab's browser has no route out
 all checks passed
 ```
 
+![The check in a terminal: ten lines that start with PASS, and the last line says all checks passed](images/02-check-passed.png)
+
 The check starts the lab over when it is done, so don't run it in the middle of an exercise.
 
 ## Step 6. Open the lab's screen
@@ -236,6 +240,12 @@ The check starts the lab over when it is done, so don't run it in the middle of 
 - **Left:** the lab's browser, on a page called **Practice sites** with four boxes. This is the one you browse with.
 - **Right:** the dark **Evidence panel**. It shows what the tracker received, newest at the bottom (scroll up for
   older lines), and at the very bottom the cookies in the lab's browser right now.
+
+![The lab's screen when it first opens: on the left the lab's browser with the four boxes under Practice sites, on the right the dark Evidence panel with No requests yet and no cookies](images/03-lab-screen.png)
+
+The parts of the panel: **1** the buttons, **2** what the tracker received, **3** the cookies in the lab's browser.
+
+![The Evidence panel with three numbered boxes: 1 around the row of four buttons, 2 around the large area that says No requests yet, 3 around Cookies in the browser now at the bottom](images/04-panel-parts.png)
 
 The panel has four buttons:
 
@@ -263,6 +273,10 @@ Your IDs will be different from the ones here, because the tracker makes up new 
 **Expected:** on Site A, **Cookie received** is `none` and **Cookie set** is an ID such as `uid=4de1f9ea`. On Site B,
 **Cookie received** is that same ID, marked **same ID**.
 
+The ID the tracker set on Site A (**1**) comes back to it from Site B (**2**):
+
+![The panel after both sites. 1: on news.example, Cookie set is uid=784c3dbf. 2: on shop.example, Cookie received is uid=784c3dbf, marked same ID](images/05-same-id-on-both-sites.png)
+
 **What it means:** the two sites share nothing with each other. But both load an invisible image from the same
 tracker, and your browser sends the tracker its cookie each time. So the tracker knows it was you on both.
 
@@ -277,6 +291,14 @@ tracker, and your browser sends the tracker its cookie each time. So the tracker
 **Expected:** after step 3 the panel shows **Event** `Button press`, **Button text** `Email me the migraine guide` and
 **Page title** `Living with migraines`. After step 4 the address ends in something like `?clickid=33b0afd7cb`, and the
 cookie list has `shop.example _clickid=` with that same value.
+
+After step 3, the button (**1**) and the box it made in the panel (**2**):
+
+![The article with the button Email me the migraine guide marked 1, and the newest tracker.example box marked 2: Event Button press, Button text Email me the migraine guide, Page title Living with migraines](images/06-button-press.png)
+
+After step 4, the click ID in the address (**1**) and in the shop's cookie (**2**):
+
+![The shop's page after the ad. 1: the address bar says shop.example/offer?clickid=566f9faa61. 2: the cookie list says shop.example _clickid=566f9faa61](images/07-click-id.png)
 
 **What it means:** you never typed anything, and the tracker still got a health topic tied to your ID. And the ad
 link carried its own ID over to the shop, which saved it in its own cookie.
@@ -294,6 +316,11 @@ link carried its own ID over to the shop, which saved it in its own cookie.
 
 **Expected:** **Cookie received** is `none`, but the **Value** is the same as before, marked **same value**.
 
+Before clearing the cookies, the tracker gets your ID (**1**) and the value (**2**). After it, no ID (**3**), but the
+same value (**4**):
+
+![The newest box before and after clearing the cookies. Before: 1, Cookie received has an ID, and 2, the Value is 4815cfa8443efe2b. After: 3, Cookie received is none, and 4, the Value is still 4815cfa8443efe2b, marked same value](images/08-same-fingerprint.png)
+
 **What it means:** clearing cookies deletes the ID the tracker gave you. It doesn't change what your browser looks
 like, so the tracker can still recognize it.
 
@@ -309,6 +336,11 @@ like, so the tracker can still recognize it.
 pages on Site A still have a `metrics.news.example` box, marked **the same tracker, by CNAME**, and the cookie list
 still has `shop.example _clickid=`.
 
+Blocking is on (**1**), and nothing reaches the tracker from Site B (**3**). What still gets through: the tracker's
+other name on Site A (**2** and **4**) and the click ID (**5**):
+
+![The whole panel with blocking on. 1: the button says Turn blocking off. 2 and 4: both pages on news.example have a metrics.news.example box, the same tracker by CNAME. 3: under shop.example it says Nothing reached the tracker. 5: the cookie list has shop.example _clickid=673f1c7087](images/09-blocking-on.png)
+
 **What it means:** the blocker stops the name on its list. `metrics.news.example` is a name that belongs to the news
 site but points to the tracker's server, so it isn't on the list. And the click ID is in the link itself, so it isn't
 a third-party request at all. Blocking helps a lot, but it doesn't stop everything.
@@ -322,6 +354,8 @@ docker compose down
 ```
 
 **It worked if** every line ends in `Removed`. On Windows and Mac you can then quit Docker Desktop.
+
+![The stop command in a terminal: all six containers and both networks say Removed](images/10-lab-stopped.png)
 
 To come back another day:
 
@@ -378,3 +412,4 @@ frees that space, and you can uninstall Docker Desktop like any other app.
 | `browser/screen.sh`, `browser/desk.py` | Start the screen, open the two windows, and do what the panel's buttons ask |
 | `browser/check.py` | The checks of step 5 |
 | `browser/blocker/` | The blocker of exercise 4: one list with one name on it |
+| `images/` | The pictures in this guide |

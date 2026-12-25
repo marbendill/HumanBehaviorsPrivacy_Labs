@@ -1,0 +1,88 @@
+# The data flow lab: one made-up campus parking app, the phone's permission page for it, a flow worksheet, and a real
+# browser to read them in. They only talk to each other. All names end in .example and all data is made up.
+#
+#   dns      10.20.101.53  the lab's names and certificates
+#   web      10.20.101.10  https://start.example, stallfinch.example, phone.example and worksheet.example
+#   browser  10.20.101.50  Chromium: the app on the left, the worksheet on the right, on one virtual screen
+#   view     10.20.101.60  shows that screen at http://localhost:6081, on this computer only
+#
+# Isolation: the `lab` network is internal, so nothing on it has a route to your network or the internet. Only `view`
+# is also on a second network, because Docker cannot publish a port from an internal one. It passes the screen on
+# and nothing else.
+name: data-flow-lab
+
+x-base: &base
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+# Docker's own resolver would answer first, so every container asks the lab's DNS.
+x-server: &server
+  <<: *base
+  build: { context: server }
+  volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs"]
+
+services:
+  dns:
+    <<: *server
+    hostname: dns
+    command: sh /app/dns.sh
+    networks: { lab: { ipv4_address: 10.20.101.53 } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.gethostbyname('start.example')"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  web:
+    <<: *server
+    hostname: web
+    command: python3 /app/site.py
+    networks: { lab: { ipv4_address: 10.20.101.10 } }
+    depends_on: { dns: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 443), 2)"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+  browser:
+    <<: *base
+    build: { context: browser }
+    hostname: browser
+    command: sh /app/screen.sh
+    shm_size: 1gb
+    environment: { DISPLAY: ":99", SCREEN: 1920x1080 }
+    volumes: ["./resolv.conf:/etc/resolv.conf:ro,z", "certs:/certs:ro", "work:/work"]
+    networks: { lab: { ipv4_address: 10.20.101.50 } }
+    depends_on: { web: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/ready"]
+      interval: 30s
+      start_period: 120s
+      start_interval: 1s
+
+  view:
+    <<: *base
+    build: { context: browser }
+    hostname: view
+    command: websockify --web /usr/share/novnc 6080 10.20.101.50:5900
+    ports: ["127.0.0.1:6081:6080"]
+    networks: { lab: { ipv4_address: 10.20.101.60 }, screen: {} }
+    depends_on: { browser: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 6080), 2)"]
+      interval: 30s
+      start_period: 60s
+      start_interval: 1s
+
+networks:
+  lab:
+    internal: true
+    ipam: { config: [{ subnet: 10.20.101.0/24 }] }
+  screen:
+    driver_opts: { com.docker.network.bridge.enable_ip_masquerade: "false" }
+
+volumes:
+  certs: {}
+  work: {} # your two sheets: they stay when the lab is stopped

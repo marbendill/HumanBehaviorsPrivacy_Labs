@@ -1,0 +1,241 @@
+record,birth_year,neighborhood,job,reason,visits
+1,1980,Anchor Row,Gardener,Smoking,2
+2,1999,Saltmarket,Clerk,Back pain,8
+3,1968,Gull Hill,Clerk,Migraine,3
+4,1973,Willow Bend,Dockhand,Back pain,2
+5,1965,Birch Flats,Clerk,Diabetes,8
+6,1967,Net Lofts,Gardener,Back pain,1
+7,1994,Millrace,Clerk,Back pain,11
+8,2000,Saltmarket,Baker,Anxiety,12
+9,1983,Millrace,Clerk,Diabetes,7
+10,1963,Saltmarket,Baker,Anxiety,2
+11,1961,Anchor Row,Gardener,Diabetes,5
+12,1990,Millrace,Baker,Diabetes,3
+13,1972,Gull Hill,Clerk,Asthma,2
+14,1960,Saltmarket,Nurse,Smoking,9
+15,1983,Gull Hill,Dockhand,Back pain,8
+16,2002,Lantern Steps,Baker,Back pain,3
+17,1960,Millrace,Clerk,Diabetes,10
+18,1983,Millrace,Gardener,Smoking,11
+19,1972,Anchor Row,Clerk,Asthma,10
+20,1973,Anchor Row,Baker,Diabetes,3
+21,1960,Birch Flats,Baker,Asthma,8
+22,1985,Willow Bend,Dockhand,Anxiety,12
+23,1984,Lantern Steps,Dockhand,Migraine,6
+24,1963,Lantern Steps,Clerk,Anxiety,9
+25,1966,Lantern Steps,Gardener,Smoking,6
+26,1962,Saltmarket,Baker,Asthma,11
+27,1965,Gull Hill,Baker,Diabetes,7
+28,1997,Windmill Rise,Clerk,Migraine,5
+29,1979,Saltmarket,Clerk,Back pain,9
+30,1969,Millrace,Nurse,Asthma,4
+31,2003,Millrace,Nurse,Smoking,7
+32,1992,Saltmarket,Clerk,Anxiety,7
+33,1991,Gull Hill,Nurse,Back pain,1
+34,1973,Birch Flats,Clerk,Back pain,11
+35,1997,Anchor Row,Clerk,Back pain,6
+36,1975,Willow Bend,Baker,Asthma,8
+37,1990,Anchor Row,Dockhand,Smoking,9
+38,1985,Willow Bend,Nurse,Smoking,3
+39,1996,Willow Bend,Gardener,Asthma,6
+40,1963,Millrace,Gardener,Diabetes,10
+41,1986,Willow Bend,Baker,Back pain,6
+42,1972,Lantern Steps,Clerk,Smoking,3
+43,2003,Millrace,Dockhand,Diabetes,11
+44,2001,Windmill Rise,Dockhand,Asthma,12
+45,1984,Willow Bend,Clerk,Anxiety,7
+46,1997,Anchor Row,Clerk,Diabetes,3
+47,1976,Windmill Rise,Dockhand,Back pain,9
+48,1988,Willow Bend,Clerk,Asthma,11
+49,1961,Millrace,Nurse,Smoking,8
+50,1968,Gull Hill,Clerk,Smoking,12
+51,1963,Saltmarket,Gardener,Diabetes,11
+52,1978,Gull Hill,Nurse,Diabetes,9
+53,1967,Windmill Rise,Gardener,Anxiety,9
+54,2004,Millrace,Nurse,Back pain,3
+55,1971,Willow Bend,Baker,Asthma,2
+56,1967,Saltmarket,Dockhand,Back pain,2
+57,1960,Millrace,Dockhand,Back pain,3
+58,1994,Anchor Row,Nurse,Back pain,4
+59,1983,Lantern Steps,Clerk,Diabetes,5
+60,2004,Gull Hill,Baker,Migraine,4
+61,1997,Anchor Row,Nurse,Asthma,6
+62,1987,Anchor Row,Clerk,Anxiety,10
+63,1994,Lantern Steps,Clerk,Back pain,12
+64,1988,Saltmarket,Nurse,Anxiety,10
+65,1988,Windmill Rise,Nurse,Anxiety,9
+66,1966,Willow Bend,Clerk,Smoking,9
+67,1973,Millrace,Gardener,Migraine,4
+68,1993,Windmill Rise,Dockhand,Back pain,6
+69,1997,Net Lofts,Baker,Asthma,3
+70,2002,Millrace,Dockhand,Anxiety,3
+71,1989,Windmill Rise,Nurse,Back pain,5
+72,1969,Windmill Rise,Dockhand,Back pain,2
+73,1977,Net Lofts,Clerk,Back pain,12
+74,2000,Lantern Steps,Gardener,Back pain,8
+75,2000,Windmill Rise,Nurse,Asthma,12
+76,1993,Net Lofts,Dockhand,Asthma,6
+77,1985,Net Lofts,Baker,Migraine,2
+78,1986,Millrace,Baker,Back pain,1
+79,1968,Windmill Rise,Dockhand,Back pain,6
+80,1995,Lantern Steps,Baker,Diabetes,2
+81,2002,Saltmarket,Nurse,Anxiety,7
+82,1966,Birch Flats,Nurse,Migraine,1
+83,1991,Birch Flats,Dockhand,Anxiety,3
+84,1991,Willow Bend,Clerk,Back pain,11
+85,1963,Birch Flats,Baker,Asthma,1
+86,1997,Willow Bend,Gardener,Asthma,8
+87,1989,Millrace,Nurse,Diabetes,4
+88,1975,Millrace,Clerk,Back pain,3
+89,2000,Anchor Row,Gardener,Diabetes,4
+90,1985,Net Lofts,Baker,Anxiety,11
+91,1976,Birch Flats,Gardener,Migraine,10
+92,1997,Gull Hill,Baker,Diabetes,9
+93,1973,Lantern Steps,Baker,Migraine,11
+94,2001,Net Lofts,Clerk,Back pain,5
+95,1986,Windmill Rise,Nurse,Smoking,10
+96,1976,Net Lofts,Clerk,Anxiety,6
+97,1994,Windmill Rise,Dockhand,Asthma,3
+98,1993,Lantern Steps,Dockhand,Smoking,12
+99,1993,Willow Bend,Nurse,Smoking,11
+100,1974,Gull Hill,Gardener,Migraine,7
+101,1993,Net Lofts,Clerk,Asthma,12
+102,1960,Willow Bend,Clerk,Back pain,9
+103,1986,Net Lofts,Nurse,Migraine,8
+104,1988,Birch Flats,Baker,Migraine,4
+105,1971,Net Lofts,Dockhand,Back pain,10
+106,2000,Net Lofts,Nurse,Asthma,9
+107,1967,Windmill Rise,Baker,Asthma,2
+108,1966,Millrace,Nurse,Smoking,9
+109,2002,Birch Flats,Baker,Migraine,2
+110,1987,Millrace,Baker,Diabetes,12
+111,1999,Millrace,Nurse,Anxiety,11
+112,1971,Net Lofts,Gardener,Anxiety,2
+113,1961,Net Lofts,Dockhand,Back pain,2
+114,1966,Net Lofts,Gardener,Anxiety,6
+115,1988,Windmill Rise,Gardener,Smoking,11
+116,2001,Birch Flats,Nurse,Diabetes,10
+117,1964,Willow Bend,Nurse,Migraine,7
+118,1965,Willow Bend,Nurse,Anxiety,11
+119,1968,Willow Bend,Gardener,Smoking,10
+120,1974,Lantern Steps,Gardener,Asthma,1
+121,1968,Windmill Rise,Nurse,Asthma,7
+122,1992,Net Lofts,Dockhand,Anxiety,1
+123,1968,Willow Bend,Gardener,Diabetes,1
+124,1964,Saltmarket,Gardener,Anxiety,10
+125,1967,Willow Bend,Baker,Asthma,5
+126,1997,Birch Flats,Dockhand,Diabetes,1
+127,1981,Millrace,Clerk,Anxiety,10
+128,1990,Birch Flats,Baker,Diabetes,10
+129,1982,Gull Hill,Clerk,Asthma,5
+130,1960,Windmill Rise,Dockhand,Back pain,3
+131,1987,Willow Bend,Baker,Asthma,1
+132,1964,Anchor Row,Baker,Diabetes,11
+133,1988,Birch Flats,Dockhand,Migraine,7
+134,1969,Lantern Steps,Clerk,Anxiety,1
+135,1996,Net Lofts,Dockhand,Diabetes,2
+136,1962,Net Lofts,Clerk,Diabetes,1
+137,1967,Birch Flats,Dockhand,Back pain,9
+138,1996,Windmill Rise,Baker,Back pain,12
+139,2000,Anchor Row,Clerk,Diabetes,8
+140,1997,Willow Bend,Dockhand,Migraine,7
+141,1982,Saltmarket,Baker,Diabetes,5
+142,1963,Lantern Steps,Dockhand,Back pain,6
+143,1982,Willow Bend,Baker,Diabetes,12
+144,1978,Willow Bend,Gardener,Migraine,12
+145,1963,Lantern Steps,Nurse,Back pain,7
+146,1992,Windmill Rise,Dockhand,Migraine,12
+147,1999,Windmill Rise,Baker,Anxiety,2
+148,1995,Net Lofts,Dockhand,Smoking,12
+149,1972,Millrace,Dockhand,Back pain,7
+150,1976,Anchor Row,Nurse,Anxiety,6
+151,2002,Gull Hill,Gardener,Asthma,11
+152,1970,Windmill Rise,Nurse,Migraine,10
+153,1983,Anchor Row,Nurse,Smoking,4
+154,1984,Net Lofts,Clerk,Diabetes,10
+155,1989,Windmill Rise,Dockhand,Smoking,7
+156,1993,Saltmarket,Dockhand,Asthma,6
+157,1975,Millrace,Nurse,Diabetes,3
+158,1994,Lantern Steps,Gardener,Migraine,7
+159,1990,Millrace,Gardener,Smoking,6
+160,1986,Net Lofts,Dockhand,Migraine,11
+161,1994,Gull Hill,Baker,Asthma,11
+162,1976,Lantern Steps,Nurse,Migraine,9
+163,1962,Willow Bend,Gardener,Migraine,1
+164,1975,Windmill Rise,Clerk,Smoking,1
+165,1971,Saltmarket,Nurse,Migraine,1
+166,1993,Lantern Steps,Nurse,Migraine,9
+167,1983,Lantern Steps,Baker,Smoking,10
+168,1976,Windmill Rise,Clerk,Diabetes,12
+169,1981,Birch Flats,Gardener,Back pain,7
+170,1967,Anchor Row,Clerk,Diabetes,6
+171,1997,Birch Flats,Dockhand,Migraine,3
+172,1981,Gull Hill,Clerk,Back pain,2
+173,1983,Gull Hill,Nurse,Anxiety,9
+174,1995,Lantern Steps,Baker,Smoking,2
+175,1982,Birch Flats,Dockhand,Migraine,2
+176,1977,Willow Bend,Dockhand,Back pain,3
+177,1984,Gull Hill,Baker,Smoking,10
+178,1972,Saltmarket,Clerk,Back pain,8
+179,1987,Anchor Row,Clerk,Migraine,11
+180,2003,Willow Bend,Nurse,Diabetes,3
+181,1975,Net Lofts,Nurse,Diabetes,2
+182,1977,Anchor Row,Nurse,Smoking,9
+183,2004,Gull Hill,Clerk,Back pain,8
+184,1991,Windmill Rise,Gardener,Asthma,6
+185,1980,Saltmarket,Clerk,Back pain,4
+186,1975,Lantern Steps,Baker,Back pain,3
+187,1997,Anchor Row,Clerk,Back pain,11
+188,1990,Birch Flats,Nurse,Diabetes,4
+189,1990,Windmill Rise,Dockhand,Smoking,9
+190,1975,Millrace,Dockhand,Back pain,2
+191,1970,Anchor Row,Clerk,Smoking,11
+192,1987,Windmill Rise,Dockhand,Asthma,9
+193,1976,Windmill Rise,Baker,Anxiety,12
+194,1989,Willow Bend,Nurse,Back pain,6
+195,1982,Saltmarket,Gardener,Back pain,10
+196,1975,Anchor Row,Baker,Migraine,5
+197,1989,Net Lofts,Clerk,Asthma,7
+198,1991,Gull Hill,Clerk,Asthma,2
+199,1971,Net Lofts,Baker,Smoking,2
+200,1992,Net Lofts,Dockhand,Back pain,2
+201,1973,Birch Flats,Baker,Back pain,1
+202,1960,Gull Hill,Baker,Asthma,7
+203,1973,Millrace,Clerk,Migraine,12
+204,1990,Saltmarket,Gardener,Diabetes,5
+205,1967,Anchor Row,Nurse,Back pain,12
+206,1998,Lantern Steps,Dockhand,Anxiety,4
+207,1969,Willow Bend,Dockhand,Back pain,4
+208,1999,Lantern Steps,Gardener,Smoking,4
+209,1994,Anchor Row,Nurse,Migraine,4
+210,2002,Willow Bend,Nurse,Diabetes,9
+211,1986,Anchor Row,Gardener,Smoking,11
+212,1965,Net Lofts,Gardener,Anxiety,7
+213,1978,Millrace,Nurse,Migraine,4
+214,2004,Willow Bend,Baker,Migraine,10
+215,1967,Willow Bend,Nurse,Smoking,12
+216,1984,Millrace,Dockhand,Migraine,8
+217,1983,Gull Hill,Nurse,Asthma,11
+218,1978,Windmill Rise,Baker,Smoking,7
+219,1982,Gull Hill,Clerk,Smoking,2
+220,1972,Birch Flats,Baker,Anxiety,6
+221,1990,Willow Bend,Dockhand,Back pain,5
+222,1961,Anchor Row,Gardener,Migraine,6
+223,1994,Gull Hill,Clerk,Diabetes,4
+224,1963,Saltmarket,Gardener,Smoking,5
+225,1984,Willow Bend,Nurse,Smoking,7
+226,1971,Anchor Row,Nurse,Back pain,12
+227,1997,Willow Bend,Clerk,Smoking,12
+228,1964,Anchor Row,Gardener,Migraine,5
+229,1964,Anchor Row,Clerk,Migraine,4
+230,1963,Willow Bend,Dockhand,Back pain,11
+231,1977,Anchor Row,Baker,Anxiety,10
+232,1970,Willow Bend,Nurse,Anxiety,1
+233,1973,Anchor Row,Dockhand,Back pain,5
+234,1997,Lantern Steps,Baker,Asthma,4
+235,1969,Millrace,Nurse,Asthma,2
+236,1976,Anchor Row,Baker,Migraine,9
+237,1976,Willow Bend,Dockhand,Back pain,12
+238,2004,Lantern Steps,Clerk,Back pain,9
+239,2004,Willow Bend,Clerk,Asthma,4
+240,1986,Lantern Steps,Baker,Smoking,4

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Flow worksheet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/worksheet.css">
+<header><b>Flow worksheet</b><span>Closed lab</span></header>
+<nav id="tools">
+  <button data-sheet="1">Part 1 sheet</button>
+  <button data-sheet="2">Part 2 sheet</button>
+  <button id="full">Full sheet</button>
+  <button id="store">Save</button>
+  <button id="clear">Clear sheet</button>
+  <button id="start">Start page</button>
+  <output id="status"></output>
+</nav>
+
+<!-- Step 1: write a flow down. All five parameters, and where you found it. -->
+<form id="write" autocomplete="off">
+  <label>Sender <input name="sender"></label>
+  <label>Recipient <input name="recipient"></label>
+  <label>About whom <input name="subject"></label>
+  <label>Information <input name="info"></label>
+  <label>On what terms <input name="terms"></label>
+  <label>Found in <input name="found"></label>
+  <div class="bar">
+    <button id="save">Add flow</button>
+    <label class="tick"><input type="checkbox" name="unnamed"> The recipient is not named</label>
+    <output id="message"></output>
+  </div>
+</form>
+
+<!-- Step 2: judge one flow. Opens when you click its number. -->
+<form id="judge" autocomplete="off" hidden>
+  <p id="sentence"></p>
+  <label>Context <input name="context"></label>
+  <label>What people expect here <input name="norm"></label>
+  <label>Value that decided it <select name="decided"><option value="">(choose)<option>Sender<option>Recipient<option>About whom<option>Information<option>On what terms</select></label>
+  <div class="bar" id="verdicts">
+    <button type="button" data-verdict="fits">Fits</button>
+    <button type="button" data-verdict="does not fit">Does not fit</button>
+    <button type="button" data-verdict="cannot judge">Cannot judge</button>
+    <button type="button" class="plain" id="edit">Edit flow</button>
+    <button type="button" class="plain" id="remove">Delete flow</button>
+    <button type="button" class="plain" id="close">Close</button>
+    <output id="advice"></output>
+  </div>
+</form>
+
+<!-- Step 3: name the problem, from Daniel Solove's sixteen (A Taxonomy of Privacy, 2006). Opens for a flow that does not fit. -->
+<section id="classes" hidden></section>
+
+<section id="diagram"></section>
+<table id="table"><thead><tr><th><th>Information<th>About<th>From<th>To<th>On what terms<th>Found in<th>What people expect<th>Verdict<th>Decided by<th>Problem</thead><tbody></tbody></table>
+<script src="/worksheet.js"></script>

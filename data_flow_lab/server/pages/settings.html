@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Settings, StallFinch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<header><b>StallFinch</b><span>Parking at Fernhollow College</span></header>
+<nav><a href="/">Home</a><a href="/policy">Privacy policy</a><a href="/settings">Settings</a></nav>
+<main>
+<h1>Settings</h1>
+<div class="row" id="s1"><span><b>Open spaces near me</b>Uses your location to show open spaces.</span><label class="switch"><input type="checkbox" name="spaces" checked></label></div>
+<div class="row" id="s2"><span><b>Automatic check-in</b>Uses your location to note when you arrive and leave, even when the app is closed.</span><label class="switch"><input type="checkbox" name="checkin" checked></label></div>
+<div class="row" id="s3"><span><b>Better experience</b>Shares your visits with our partners.</span><label class="switch"><input type="checkbox" name="experience" checked></label></div>
+<div class="row" id="s4"><span><b>Permit reminders</b>Tells you before your permit ends.</span><label class="switch"><input type="checkbox" name="reminders" checked></label></div>
+</main>
+<script>
+// The switches work: each one remembers what you chose, in this browser only.
+for (const box of document.querySelectorAll('.switch input')) {
+  box.checked = localStorage.getItem(box.name) !== 'off';
+  box.addEventListener('change', () => localStorage.setItem(box.name, box.checked ? 'on' : 'off'));
+}
+</script>

@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 19px/1.45 Lato, sans-serif; color: #0B2C3B; background: #fff; }
+header { padding: 12px 24px; color: #fff; background: #2E7576; display: flex; justify-content: space-between; align-items: baseline; }
+header b { font-size: 24px; }
+header span { font-size: 16px; color: #EAF2F2; }
+nav { display: flex; gap: 22px; padding: 9px 24px; background: #EAF2F2; font-size: 18px; }
+a { color: #13475E; }
+main { padding: 16px 24px 28px; max-width: 760px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 20px; margin: 16px 0 2px; color: #2E7576; }
+p { margin: 0 0 10px; }
+a.go { display: block; margin: 0 0 12px; padding: 12px 18px; border: 2px solid #4D9A9B; border-radius: 10px; color: inherit; text-decoration: none; }
+a.go b { display: block; font-size: 21px; }
+.card { padding: 12px 18px; border-radius: 10px; background: #EAF2F2; margin: 0 0 14px; }
+.card b { font-size: 21px; }
+.lots { width: 100%; border-collapse: collapse; }
+.lots td { padding: 9px 0; border-bottom: 1px solid #8CC9C8; }
+.lots td:last-child { text-align: right; font-weight: 700; }
+.row { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid #8CC9C8; }
+.row b { display: block; font-size: 20px; }
+.row > strong { text-align: right; flex: 0 0 150px; }
+label.field { display: block; margin: 0 0 10px; font-weight: 700; }
+input[type=text] { display: block; width: 100%; font: 19px Lato, sans-serif; color: inherit; padding: 7px 10px; border: 2px solid #4D9A9B; border-radius: 6px; }
+.agree { display: flex; gap: 12px; align-items: center; margin: 14px 0; }
+.agree input { width: 24px; height: 24px; accent-color: #2E7576; }
+button { font: 700 20px Lato, sans-serif; color: #fff; background: #2E7576; border: 0; border-radius: 8px; padding: 12px 24px; }
+/* An on/off switch: a real checkbox, drawn as a switch with its state in words. */
+.switch { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.switch input { appearance: none; width: 56px; height: 30px; margin: 0; border-radius: 15px; background: #5F6B70; position: relative; }
+.switch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+.switch input:checked { background: #2E7576; }
+.switch input:checked::after { left: 29px; }
+.switch::before { content: "Off"; width: 34px; text-align: right; }
+.switch:has(input:checked)::before { content: "On"; }

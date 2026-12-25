@@ -6,8 +6,13 @@ it needs and a step-by-step guide (its `README.md`) written for beginners.
 | Folder | What you do |
 |---|---|
 | [`tracker_lab/`](tracker_lab/README.md) | Visit two practice websites and watch, live, what a tracker on both of them learns about you: cookies, a tracking pixel, a click ID and a browser fingerprint. Then turn blocking on and see what still gets through |
+| [`data_flow_lab/`](data_flow_lab/README.md) | Read a made-up parking app's privacy policy, write down and draw every flow of data, check the words against the app's settings, and decide which flows fit and which don't. Then do the same for a real app you use |
+| [`linkage_lab/`](linkage_lab/README.md) | Put names back on an "anonymous" table by joining it with a public list. Then take detail out until it passes k-anonymity, measure what that cost, and attack it again |
 
 **Start here:** open the lab's guide from the table and follow it from the top.
+
+**Can't install Docker on your computer?** Make a free Linux virtual machine with [`VM_SETUP.md`](VM_SETUP.md) and do the labs
+in there. You set it up once, for all the labs.
 
 Use these labs only on your own computer. All the sites, names and data in them are made up.
 
