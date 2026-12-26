@@ -873,7 +873,8 @@ To come back another day:
 | Firefox says it can't look up the site safely in setup C, or that there's a problem with your internet connection | The network may block that provider. Pick another provider from the list, and write down that you did |
 | Tor Browser doesn't connect | See **When it doesn't connect** in [step 5](#step-5-tor) |
 
-Still stuck with Part 1? Run `docker compose logs`, and send its last 20 lines along with your question. Never send a capture of Part 2.
+Still stuck with Part 1? Copy the last command you typed and everything it printed, and send that along with your question. If the lab
+doesn't start, add what `docker compose logs` prints. (It can be empty.) Never send a capture of Part 2.
 
 ## Removing everything
 

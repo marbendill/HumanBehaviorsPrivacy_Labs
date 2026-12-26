@@ -749,7 +749,8 @@ To come back another day:
 | `part-1.csv` can't be replaced (Windows) | It's still open in Excel. Close it, and run the `cp` command again |
 | A check says `FAIL` | Close other heavy programs, run `docker compose down`, then steps 4 and 5 again |
 
-Still stuck? Run `docker compose logs`, and send its last 20 lines along with your question.
+Still stuck? Copy the last command you typed and everything it printed, and send that along with your question. If the lab
+doesn't start, add what `docker compose logs` prints. (It can be empty.)
 
 ## Removing everything
 
